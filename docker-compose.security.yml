@@ -1,0 +1,44 @@
+name: kafka-operations-lab-security
+services:
+  kafka-secure:
+    image: apache/kafka:${KAFKA_VERSION:-3.8.1}
+    container_name: kafka-secure
+    hostname: kafka-secure
+    profiles: ["security"]
+    ports:
+      - "19192:19192"
+    environment:
+      KAFKA_CLUSTER_ID: U2VjdXJlS2Fma2FPcHNMYWIx
+      KAFKA_NODE_ID: 21
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,SASL_SSL:SASL_SSL
+      KAFKA_LISTENERS: CONTROLLER://kafka-secure:9093,SASL_SSL://0.0.0.0:19192
+      KAFKA_ADVERTISED_LISTENERS: SASL_SSL://localhost:19192
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 21@kafka-secure:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: SASL_SSL
+      KAFKA_SASL_ENABLED_MECHANISMS: SCRAM-SHA-512
+      KAFKA_SASL_MECHANISM_INTER_BROKER_PROTOCOL: SCRAM-SHA-512
+      KAFKA_SSL_KEYSTORE_LOCATION: /etc/kafka/secrets/broker.keystore.p12
+      KAFKA_SSL_KEYSTORE_PASSWORD: changeit
+      KAFKA_SSL_KEY_PASSWORD: changeit
+      KAFKA_SSL_TRUSTSTORE_LOCATION: /etc/kafka/secrets/broker.truststore.p12
+      KAFKA_SSL_TRUSTSTORE_PASSWORD: changeit
+      KAFKA_SSL_CLIENT_AUTH: requested
+      KAFKA_AUTHORIZER_CLASS_NAME: org.apache.kafka.metadata.authorizer.StandardAuthorizer
+      KAFKA_ALLOW_EVERYONE_IF_NO_ACL_FOUND: "false"
+      KAFKA_SUPER_USERS: User:admin
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_HEAP_OPTS: -Xms384m -Xmx384m
+    volumes:
+      - secure-kafka-data:/var/lib/kafka/data
+      - ./configs/security/generated:/etc/kafka/secrets:ro
+    networks:
+      - kafka-secure-net
+volumes:
+  secure-kafka-data:
+networks:
+  kafka-secure-net:

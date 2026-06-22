@@ -1,0 +1,10 @@
+services:
+  chaos-toolbox:
+    image: nicolaka/netshoot:v0.13
+    container_name: kafka-chaos-toolbox
+    profiles: ["chaos"]
+    command: ["sleep", "infinity"]
+    cap_add:
+      - NET_ADMIN
+    networks:
+      - kafka-lab

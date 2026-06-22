@@ -1,0 +1,17 @@
+.env
+*.log
+*.pid
+*.pyc
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+reports/
+results/
+configs/security/generated/
+configs/security/*.key
+configs/security/*.crt
+configs/security/*.csr
+configs/security/*.p12
+configs/security/*.jks
+configs/security/*.srl

@@ -1,0 +1,43 @@
+{
+  "title": "Kafka Operations Lab - Tổng quan",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Active brokers (broker đang hoạt động)",
+      "gridPos": {"x": 0, "y": 0, "w": 6, "h": 4},
+      "targets": [{"expr": "count(kafka_brokers)", "refId": "A"}]
+    },
+    {
+      "type": "stat",
+      "title": "Under-replicated partitions (partition thiếu replica)",
+      "gridPos": {"x": 6, "y": 0, "w": 6, "h": 4},
+      "targets": [{"expr": "sum(kafka_topic_partition_under_replicated_partition)", "refId": "A"}]
+    },
+    {
+      "type": "timeseries",
+      "title": "Consumer lag theo group/topic/partition",
+      "gridPos": {"x": 0, "y": 4, "w": 12, "h": 8},
+      "targets": [{"expr": "kafka_consumergroup_lag", "legendFormat": "{{consumergroup}} {{topic}} p{{partition}}", "refId": "A"}]
+    },
+    {
+      "type": "timeseries",
+      "title": "Bytes in/out (lưu lượng vào/ra)",
+      "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+      "targets": [
+        {"expr": "sum(rate(kafka_topic_partition_current_offset[1m])) by (topic)", "legendFormat": "offset rate {{topic}}", "refId": "A"}
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Ghi chú vận hành",
+      "gridPos": {"x": 12, "y": 8, "w": 12, "h": 4},
+      "options": {
+        "content": "Dashboard lab ưu tiên consumer lag, broker availability và under-replicated partitions. Muốn có JVM heap, GC pause, request latency và KRaft controller health chi tiết hơn cần bật JMX exporter gắn trực tiếp vào broker; lab mặc định không expose JMX ra host."
+      }
+    }
+  ],
+  "time": {"from": "now-30m", "to": "now"}
+}

@@ -1,0 +1,9 @@
+{
+  "topics": [
+    {"topic": "orders.v1"},
+    {"topic": "payments.v1"},
+    {"topic": "inventory.v1"},
+    {"topic": "fulfillment.v1"}
+  ],
+  "version": 1
+}

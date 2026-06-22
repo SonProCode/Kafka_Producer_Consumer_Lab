@@ -1,0 +1,29 @@
+groups:
+  - name: kafka-lab-alerts
+    rules:
+      - alert: KafkaUnderReplicatedPartitions
+        expr: kafka_topic_partition_under_replicated_partition > 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Under-replicated partitions > 0"
+          description: "Có partition thiếu replica bắt kịp ISR. Kiểm tra broker, disk và network."
+
+      - alert: KafkaConsumerLagIncreasing
+        expr: sum(kafka_consumergroup_lag) by (consumergroup, topic) > 1000
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Consumer lag tăng hoặc duy trì cao"
+          description: "Consumer group {{ $labels.consumergroup }} đang lag trên topic {{ $labels.topic }}."
+
+      - alert: KafkaBrokerUnavailable
+        expr: up{job="kafka_exporter"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Exporter hoặc broker không phản hồi"
+          description: "Kiểm tra docker compose ps và log broker."
